@@ -15,10 +15,14 @@ Already installed from the dmg? Add `--force` to the install command. Your setti
 
 ## Upgrade
 
-The cask is updated after each release. The update banner in the app links to the GitHub releases page; if you installed with Homebrew, quit the app (Cmd-Q) and upgrade with brew instead:
+The cask is updated after each release. The update banner in the app links to the [release notes](https://github.com/patampatoum/cryptobot-pro-releases/releases/latest) on GitHub. Read them, especially if you use Hyperliquid, but upgrade with brew, not the dmg.
+
+Before you upgrade, click Pause on the Plan page, wait for running tasks to end (the release notes give the time limits), then click Stop Scheduler. Quit the app (Cmd-Q) and run:
 
     brew update && brew upgrade --cask patampatoum/tap/cryptobot-pro
     xattr -dr com.apple.quarantine "/Applications/CryptoBot Pro.app"
+
+Open the app. On the Plan page, click Start Scheduler, then Resume. If the scheduler kept running during the upgrade, restart it instead: Pause, wait, Stop Scheduler, Start Scheduler, Resume.
 
 ## Uninstall
 
