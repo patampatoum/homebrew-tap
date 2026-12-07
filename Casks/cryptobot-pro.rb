@@ -1,13 +1,13 @@
 cask "cryptobot-pro" do
-  version "3.0.7"
+  version "3.0.8"
 
   on_arm do
-    sha256 "2f105af0cc8ec9a96bab92d33a9ea7d459bbdb05555408ded483942aabd62012"
+    sha256 "e40eee3bc3899a60142f180e6b0d0fe806d83505c4470ce5f6be8b6c52c991a0"
 
     url "https://github.com/patampatoum/cryptobot-pro-releases/releases/download/v#{version}/CryptoBot-Pro-#{version}-arm64.dmg"
   end
   on_intel do
-    sha256 "ffecf06b03d514e333acb4c97f04b450f7b95cac47b15131750406c40c3798cd"
+    sha256 "284b2987506f63a50d3e645434d063b5cb4c9412e68555d3ff91ce7df02e370c"
 
     url "https://github.com/patampatoum/cryptobot-pro-releases/releases/download/v#{version}/CryptoBot-Pro-#{version}.dmg"
   end
@@ -37,9 +37,15 @@ cask "cryptobot-pro" do
     Open Anyway and confirm with Touch ID or your password. On macOS 15 and
     later, right-click > Open no longer works.
 
-    The update banner in the app links to the GitHub releases page. Ignore that
-    link: quit the app (Cmd-Q) and upgrade with:
+    The update banner in the app links to the release notes on GitHub. Read
+    them, especially if you use Hyperliquid, but upgrade with brew, not the
+    dmg. Before you upgrade, click Pause on the Plan page, wait for running
+    tasks to end, then click Stop Scheduler. Quit the app (Cmd-Q) and run:
       brew update && brew upgrade --cask patampatoum/tap/cryptobot-pro
+      xattr -dr com.apple.quarantine "/Applications/CryptoBot Pro.app"
+    Open the app. On the Plan page, click Start Scheduler, then Resume.
+    If the scheduler kept running during the upgrade, restart it instead:
+    Pause, wait, Stop Scheduler, Start Scheduler, Resume.
 
     brew uninstall --zap moves ~/Library/Application Support/cryptobot-pro to the
     Trash. That folder holds your exchange API keys and the database that tracks
