@@ -1,13 +1,13 @@
 cask "cryptobot-pro" do
-  version "3.0.8"
+  version "3.0.9"
 
   on_arm do
-    sha256 "e40eee3bc3899a60142f180e6b0d0fe806d83505c4470ce5f6be8b6c52c991a0"
+    sha256 "a5d6f0f0c3b43429997cf5bb9b48a2167319284f3b4544d8f3141b6c2e6f23e8"
 
     url "https://github.com/patampatoum/cryptobot-pro-releases/releases/download/v#{version}/CryptoBot-Pro-#{version}-arm64.dmg"
   end
   on_intel do
-    sha256 "284b2987506f63a50d3e645434d063b5cb4c9412e68555d3ff91ce7df02e370c"
+    sha256 "851613a631bc82dcb738f2938d0eef5e9413a79f5d556435e5f493c48197e015"
 
     url "https://github.com/patampatoum/cryptobot-pro-releases/releases/download/v#{version}/CryptoBot-Pro-#{version}.dmg"
   end
@@ -38,18 +38,24 @@ cask "cryptobot-pro" do
     later, right-click > Open no longer works.
 
     The update banner in the app links to the release notes on GitHub. Read
-    them, especially if you use Hyperliquid, but upgrade with brew, not the
-    dmg. Before you upgrade, click Pause on the Plan page, wait for running
-    tasks to end, then click Stop Scheduler. Quit the app (Cmd-Q) and run:
+    them, but upgrade with brew, not the dmg. Before you upgrade, click Pause
+    on the Plan page, wait for running tasks to end, then click Stop Scheduler.
+    Quit the app (Cmd-Q) and run:
       brew update && brew upgrade --cask patampatoum/tap/cryptobot-pro
       xattr -dr com.apple.quarantine "/Applications/CryptoBot Pro.app"
     Open the app. On the Plan page, click Start Scheduler, then Resume.
     If the scheduler kept running during the upgrade, restart it instead:
     Pause, wait, Stop Scheduler, Start Scheduler, Resume.
 
-    brew uninstall --zap moves ~/Library/Application Support/cryptobot-pro to the
-    Trash. That folder holds your exchange API keys and the database that tracks
-    open orders. Stop the plan and cancel open BUY orders first.
+    Your settings, your keys and the database that tracks open orders are in
+    ~/Library/Application Support/cryptobot-pro. Since 3.0.9 the keys in its
+    config file, bot.conf, are encrypted with a key stored in your Keychain
+    (item "cryptobot-pro"), so a copy of that file is not enough to read them.
+    If you connected Hyperliquid with your wallet's own private key, keep your
+    own copy of that key.
+
+    brew uninstall --zap moves that folder to the Trash and leaves the Keychain
+    item in place. Stop the plan and cancel open BUY orders first.
 
     Every feature is free for 90 days, then a paid subscription is required.
   EOS
